@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Playwright runtime output
+node_modules/
+test-results/
+playwright-report/
