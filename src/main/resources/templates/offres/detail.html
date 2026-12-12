@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${offre.titre})}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu">
+  <nav class="ariane" aria-label="Fil d'Ariane">
+    <a th:href="@{/}">Accueil</a> ›
+    <a th:href="@{/offres}">Catalogue</a> ›
+    <span aria-current="page" th:text="${offre.titre}">Offre</span>
+  </nav>
+
+  <div class="detail">
+    <article class="carte">
+      <span class="chip" th:text="${offre.categorie.nom}">Catégorie</span>
+      <h1 th:text="${offre.titre}">Titre</h1>
+      <p class="meta">
+        Par <a th:href="@{/prestataires/{id}(id=${offre.prestataire.id})}" th:text="${offre.prestataire.nom}">Prestataire</a>
+        · <span th:replace="~{fragments :: note(${note})}"></span>
+      </p>
+      <h2>Description du service</h2>
+      <p class="texte-libre" th:text="${offre.description}">Description</p>
+    </article>
+
+    <aside class="carte" aria-label="Demander ce service">
+      <p class="prix-grand"><span th:text="${offre.tarif}">0</span> MAD</p>
+      <a class="btn btn-accent btn-bloc" th:if="${!connecte or role == 'CLIENT'}"
+         th:href="@{/offres/{id}/demande(id=${offre.id})}">Envoyer une demande</a>
+      <p class="aide" th:if="${connecte and role != 'CLIENT'}">Seuls les clients peuvent envoyer une demande.</p>
+      <p class="aide" th:unless="${connecte}">Vous devrez vous connecter pour envoyer votre demande.</p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

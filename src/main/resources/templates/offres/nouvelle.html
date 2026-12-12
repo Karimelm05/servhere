@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Publier une offre')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu" class="page-etroite">
+  <h1>Publier une offre</h1>
+  <div class="carte carte-form">
+    <form th:action="@{/offres/nouvelle}" th:object="${form}" method="post" novalidate>
+      <label for="titre">Titre</label>
+      <input id="titre" type="text" th:field="*{titre}" th:attr="aria-invalid=${#fields.hasErrors('titre')}">
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></small>
+
+      <label for="description">Description</label>
+      <textarea id="description" rows="5" th:field="*{description}"
+                th:attr="aria-invalid=${#fields.hasErrors('description')}"></textarea>
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></small>
+
+      <label for="categorieId">Catégorie</label>
+      <select id="categorieId" th:field="*{categorieId}"
+              th:attr="aria-invalid=${#fields.hasErrors('categorieId')}">
+        <option value="">-- Choisir --</option>
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nom}"></option>
+      </select>
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('categorieId')}" th:errors="*{categorieId}"></small>
+
+      <label for="tarif">Tarif (MAD)</label>
+      <input id="tarif" type="number" step="0.01" min="0" inputmode="decimal" th:field="*{tarif}"
+             th:attr="aria-invalid=${#fields.hasErrors('tarif')}">
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('tarif')}" th:errors="*{tarif}"></small>
+
+      <div class="form-actions">
+        <button class="btn btn-primaire btn-bloc" type="submit">Publier</button>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Demandes')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu">
+  <h1 th:text="${role == 'PRESTATAIRE'} ? 'Demandes reçues' : 'Mes demandes'">Mes demandes</h1>
+  <div class="alerte alerte-succes" role="status" th:if="${succes}" th:text="${succes}"></div>
+
+  <div class="vide carte" th:if="${#lists.isEmpty(demandes)}">
+    <p>Aucune demande pour le moment.</p>
+    <a class="btn btn-primaire" th:if="${role == 'CLIENT'}" th:href="@{/offres}">Parcourir le catalogue</a>
+  </div>
+
+  <ul class="liste" th:unless="${#lists.isEmpty(demandes)}">
+    <li th:each="d : ${demandes}">
+      <article class="carte demande">
+        <div class="demande-tete">
+          <h2 th:text="${d.offre.titre}">Offre</h2>
+          <span class="badge" th:classappend="|statut-${#strings.toLowerCase(d.statut.name())}|"
+                th:text="${d.statut.libelle}">En attente</span>
+        </div>
+
+        <p class="meta" th:if="${role == 'PRESTATAIRE'}">Client : <span th:text="${d.client.nom}">Client</span></p>
+        <p class="meta" th:unless="${role == 'PRESTATAIRE'}">Prestataire :
+          <a th:href="@{/prestataires/{id}(id=${d.offre.prestataire.id})}" th:text="${d.offre.prestataire.nom}">Prestataire</a></p>
+
+        <p class="texte-libre" th:text="${d.besoin}">Besoin</p>
+
+        <div class="actions" th:if="${role == 'PRESTATAIRE' and d.statut.name() == 'EN_ATTENTE'}">
+          <form th:action="@{/demandes/{id}/accepter(id=${d.id})}" method="post" class="inline">
+            <button class="btn btn-primaire" type="submit">Accepter</button>
+          </form>
+          <form th:action="@{/demandes/{id}/refuser(id=${d.id})}" method="post" class="inline">
+            <button class="btn btn-secondaire" type="submit">Refuser</button>
+          </form>
+        </div>
+        <div class="actions" th:if="${role == 'PRESTATAIRE' and d.statut.name() == 'ACCEPTEE'}">
+          <form th:action="@{/demandes/{id}/terminer(id=${d.id})}" method="post" class="inline">
+            <button class="btn btn-secondaire" type="submit">Marquer comme terminée</button>
+          </form>
+        </div>
+        <div class="actions" th:if="${role == 'CLIENT' and d.statut.name() == 'TERMINEE'}">
+          <a class="btn btn-accent" th:unless="${evaluees.contains(d.id)}"
+             th:href="@{/demandes/{id}/evaluation(id=${d.id})}">Évaluer ce prestataire</a>
+          <span class="badge" th:if="${evaluees.contains(d.id)}">Avis envoyé</span>
+        </div>
+      </article>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

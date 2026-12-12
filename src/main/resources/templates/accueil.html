@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Accueil')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu">
+
+  <section class="hero-centre" aria-labelledby="titre-accueil">
+    <h1 id="titre-accueil">Trouvez le bon professionnel.</h1>
+    <p class="lead">Parcourez les offres de services et contactez le prestataire qu'il vous faut.</p>
+
+    <form th:action="@{/offres}" method="get" class="carte hero-recherche" role="search">
+      <div>
+        <label for="q">Quel service recherchez-vous ?</label>
+        <input id="q" type="search" name="q" placeholder="Ex. plomberie, cours de maths, ménage…">
+      </div>
+      <button class="btn btn-primaire" type="submit">Rechercher</button>
+    </form>
+
+    <p class="sous-hero" th:unless="${connecte}">
+      Vous proposez vos services ?
+      <a class="btn btn-accent" th:href="@{/inscription}">Devenir prestataire</a>
+    </p>
+    <p class="sous-hero" th:if="${role == 'PRESTATAIRE'}">
+      <a class="btn btn-accent" th:href="@{/offres/nouvelle}">Publier une offre</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="titre-etapes">
+    <h2 id="titre-etapes">Comment ça marche</h2>
+    <ol class="etapes">
+      <li class="carte etape">
+        <span class="etape-num">01</span>
+        <h3>Découvrir</h3>
+        <p>Cherchez par mot-clé ou par catégorie parmi les offres actives.</p>
+      </li>
+      <li class="carte etape">
+        <span class="etape-num">02</span>
+        <h3>Choisir</h3>
+        <p>Comparez les descriptions, les tarifs et les prestataires.</p>
+      </li>
+      <li class="carte etape">
+        <span class="etape-num">03</span>
+        <h3>Rejoindre</h3>
+        <p>Créez un compte client ou prestataire en quelques instants.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="bandeau" th:unless="${connecte}" aria-labelledby="titre-prestataire">
+    <h2 id="titre-prestataire">Développez votre activité avec ServHere</h2>
+    <p>Publiez vos offres de services et rendez-les visibles dans le catalogue public.</p>
+    <a class="btn btn-accent" th:href="@{/inscription}">Devenir prestataire</a>
+  </section>
+
+</main>
+</body>
+</html>

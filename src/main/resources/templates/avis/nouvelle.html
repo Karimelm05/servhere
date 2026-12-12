@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Évaluer le prestataire')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu" class="page-etroite">
+  <h1>Évaluer le prestataire</h1>
+  <div class="carte resume-offre">
+    <h2 th:text="${demande.offre.titre}">Offre</h2>
+    <p class="meta">par <span th:text="${demande.offre.prestataire.nom}">Prestataire</span></p>
+  </div>
+
+  <div class="carte carte-form">
+    <form th:action="@{/demandes/{id}/evaluation(id=${demande.id})}" th:object="${form}" method="post" novalidate>
+      <fieldset class="choix-role">
+        <legend>Votre note</legend>
+        <div class="options options-notes">
+          <label class="choix" th:each="n : ${#numbers.sequence(1, 5)}">
+            <span class="choix-titre">
+              <input type="radio" th:field="*{note}" th:value="${n}">
+              <span th:text="|${n} ★|">5 ★</span>
+            </span>
+          </label>
+        </div>
+        <small class="erreur" role="alert" th:if="${#fields.hasErrors('note')}" th:errors="*{note}"></small>
+      </fieldset>
+
+      <label for="commentaire">Votre commentaire</label>
+      <textarea id="commentaire" rows="5" th:field="*{commentaire}"
+                th:attr="aria-invalid=${#fields.hasErrors('commentaire')}"></textarea>
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('commentaire')}" th:errors="*{commentaire}"></small>
+
+      <div class="form-actions">
+        <button class="btn btn-primaire btn-bloc" type="submit">Publier mon avis</button>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

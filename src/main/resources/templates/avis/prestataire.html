@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${prestataire.nom})}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu">
+  <h1 th:text="${prestataire.nom}">Prestataire</h1>
+  <p class="lead"><span th:replace="~{fragments :: note(${note})}"></span></p>
+
+  <section class="section" aria-labelledby="titre-avis">
+    <h2 id="titre-avis">Avis des clients</h2>
+    <p class="vide carte" th:if="${#lists.isEmpty(avis)}">Aucun avis pour le moment.</p>
+    <ul class="liste" th:unless="${#lists.isEmpty(avis)}">
+      <li th:each="a : ${avis}">
+        <article class="carte">
+          <p class="note-avis"><span th:text="|★ ${a.note} / 5|">★ 5 / 5</span></p>
+          <p class="texte-libre" th:text="${a.commentaire}">Commentaire</p>
+          <p class="meta">— <span th:text="${a.demande.client.nom}">Client</span></p>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="titre-offres">
+    <h2 id="titre-offres">Offres actives</h2>
+    <p class="vide carte" th:if="${#lists.isEmpty(offres)}">Aucune offre active.</p>
+    <ul class="grille" th:unless="${#lists.isEmpty(offres)}">
+      <li th:each="o : ${offres}">
+        <article class="carte offre">
+          <div><span class="chip" th:text="${o.categorie.nom}">Catégorie</span></div>
+          <h2><a th:href="@{/offres/{id}(id=${o.id})}" th:text="${o.titre}">Titre</a></h2>
+          <p class="desc" th:text="${o.description}">Description</p>
+          <div class="pied"><p class="prix"><span th:text="${o.tarif}">0</span> MAD</p></div>
+        </article>
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

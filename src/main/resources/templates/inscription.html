@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Inscription')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu" class="page-etroite">
+  <h1>Créer un compte</h1>
+  <div class="carte carte-form">
+    <form th:action="@{/inscription}" th:object="${form}" method="post" novalidate>
+      <label for="nom">Nom</label>
+      <input id="nom" type="text" autocomplete="name" th:field="*{nom}"
+             th:attr="aria-invalid=${#fields.hasErrors('nom')}">
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></small>
+
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" th:field="*{email}"
+             th:attr="aria-invalid=${#fields.hasErrors('email')}">
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+
+      <label for="motDePasse">Mot de passe</label>
+      <input id="motDePasse" type="password" autocomplete="new-password" th:field="*{motDePasse}"
+             th:attr="aria-invalid=${#fields.hasErrors('motDePasse')}">
+      <p class="aide">8 caractères minimum.</p>
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}"></small>
+
+      <fieldset class="choix-role">
+        <legend>Je suis</legend>
+        <div class="options">
+          <label class="choix" th:each="r : ${roles}">
+            <span class="choix-titre">
+              <input type="radio" th:field="*{role}" th:value="${r}">
+              <span th:text="${r.name() == 'CLIENT' ? 'Client' : 'Prestataire'}"></span>
+            </span>
+            <span class="choix-desc"
+                  th:text="${r.name() == 'CLIENT' ? 'Trouver un prestataire pour mon besoin.' : 'Publier mes services et développer mon activité.'}"></span>
+          </label>
+        </div>
+        <small class="erreur" role="alert" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></small>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="btn btn-primaire btn-bloc" type="submit">Créer mon compte</button>
+      </div>
+    </form>
+  </div>
+  <p class="pied-form">Déjà inscrit ? <a th:href="@{/login}">Se connecter</a></p>
+</main>
+</body>
+</html>

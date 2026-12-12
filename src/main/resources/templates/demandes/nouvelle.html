@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Envoyer une demande')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu" class="page-etroite">
+  <h1>Envoyer une demande</h1>
+  <div class="carte resume-offre">
+    <span class="chip" th:text="${offre.categorie.nom}">Catégorie</span>
+    <h2 th:text="${offre.titre}">Titre</h2>
+    <p class="meta">par <span th:text="${offre.prestataire.nom}">Prestataire</span> ·
+      <span class="prix"><span th:text="${offre.tarif}">0</span> MAD</span></p>
+  </div>
+
+  <div class="carte carte-form">
+    <form th:action="@{/offres/{id}/demande(id=${offre.id})}" th:object="${form}" method="post" novalidate>
+      <label for="besoin">Votre besoin</label>
+      <textarea id="besoin" rows="6" th:field="*{besoin}"
+                placeholder="Décrivez ce dont vous avez besoin, vos disponibilités…"
+                th:attr="aria-invalid=${#fields.hasErrors('besoin')}"></textarea>
+      <small class="erreur" role="alert" th:if="${#fields.hasErrors('besoin')}" th:errors="*{besoin}"></small>
+      <div class="form-actions">
+        <button class="btn btn-primaire btn-bloc" type="submit">Envoyer la demande</button>
+      </div>
+    </form>
+  </div>
+  <p class="pied-form"><a th:href="@{/offres/{id}(id=${offre.id})}">Retour à l'offre</a></p>
+</main>
+</body>
+</html>

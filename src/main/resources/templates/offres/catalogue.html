@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Catalogue')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu">
+  <h1>Catalogue des offres</h1>
+  <div class="alerte alerte-succes" role="status" th:if="${succes}" th:text="${succes}"></div>
+
+  <form th:action="@{/offres}" method="get" class="recherche" role="search">
+    <div>
+      <label for="q">Mot-clé</label>
+      <input id="q" type="search" name="q" th:value="${q}" placeholder="Titre ou description">
+    </div>
+    <div>
+      <label for="categorie">Catégorie</label>
+      <select id="categorie" name="categorie">
+        <option value="">Toutes les catégories</option>
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nom}"
+                th:selected="${c.id == categorieId}"></option>
+      </select>
+    </div>
+    <button class="btn btn-primaire" type="submit">Rechercher</button>
+  </form>
+
+  <p class="vide carte" th:if="${#lists.isEmpty(offres)}"
+     th:text="${rechercheActive} ? 'Aucun résultat trouvé' : 'Aucune offre pour le moment.'"></p>
+
+  <p class="resume" th:unless="${#lists.isEmpty(offres)}"
+     th:text="|${#lists.size(offres)} ${#lists.size(offres) == 1 ? 'offre' : 'offres'}|"></p>
+
+  <ul class="grille" th:unless="${#lists.isEmpty(offres)}">
+    <li th:each="o : ${offres}">
+      <article class="carte offre">
+        <div><span class="chip" th:text="${o.categorie.nom}">Catégorie</span></div>
+        <h2><a th:href="@{/offres/{id}(id=${o.id})}" th:text="${o.titre}">Titre</a></h2>
+        <p class="desc" th:text="${o.description}">Description</p>
+        <div class="pied">
+          <p class="meta">
+            par <a th:href="@{/prestataires/{id}(id=${o.prestataire.id})}" th:text="${o.prestataire.nom}">Prestataire</a><br>
+            <span th:replace="~{fragments :: note(${notes[o.prestataire.id]})}"></span>
+          </p>
+          <p class="prix"><span th:text="${o.tarif}">0</span> MAD</p>
+        </div>
+      </article>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

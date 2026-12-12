@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mon espace')}"></head>
+<body>
+<header th:replace="~{fragments :: entete}"></header>
+<main id="contenu">
+  <h1>Bonjour <span th:text="${nomUtilisateur}">Nom</span></h1>
+  <p><span class="badge">Rôle : <span th:text="${role}">CLIENT</span></span></p>
+  <div class="actions">
+    <a class="btn btn-primaire" th:href="@{/offres}">Parcourir le catalogue</a>
+    <a class="btn btn-secondaire" th:if="${role == 'CLIENT'}" th:href="@{/demandes}">Mes demandes</a>
+    <a class="btn btn-secondaire" th:if="${role == 'PRESTATAIRE'}" th:href="@{/demandes}">Demandes reçues</a>
+    <a class="btn btn-accent" th:if="${role == 'PRESTATAIRE'}" th:href="@{/offres/nouvelle}">Publier une offre</a>
+  </div>
+</main>
+</body>
+</html>
